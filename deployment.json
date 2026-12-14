@@ -1,1 +1,9 @@
-{"chainId":200010,"contract":null,"deployTx":null,"network":"Rome Hadrian","receiptTx":null,"status":"pending_test_usdc_gas"}
+{
+  "network": "Rome Hadrian",
+  "chainId": 200010,
+  "contract": "0xfcc81ede02c12429bc87365c34dd8a7ca928e52c",
+  "deployTx": "0x28a6f075a48de0d77a3b3ef618ee07e5401a0fdd302efd18702d5e6510b6f995",
+  "receiptTx": "0x8639f7ad43610a5132aab2f26b18a5a48e5d2c3ea5f7f152d898c7ac43d25f0b",
+  "deployer": "0x5B677De5a32017AeC562A226ba6d33C5AE596065",
+  "status": "live_on_hadrian_testnet"
+}

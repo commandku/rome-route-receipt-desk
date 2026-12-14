@@ -56,4 +56,11 @@ The deploy script uses the existing VM keystore for the dedicated testnet wallet
 
 ## Status
 
-Honest current status is tracked in `deployment.json`. If the contract address is null, deployment is still waiting for test USDC gas through the official faucet and bridge route.
+Live on Rome Hadrian testnet.
+
+- Contract: `0xfcc81ede02c12429bc87365c34dd8a7ca928e52c`
+- Deploy tx: `0x28a6f075a48de0d77a3b3ef618ee07e5401a0fdd302efd18702d5e6510b6f995`
+- First receipt tx: `0x8639f7ad43610a5132aab2f26b18a5a48e5d2c3ea5f7f152d898c7ac43d25f0b`
+- Arena: https://arena.mainnet.romeprotocol.xyz/apps/rome-route-receipt-desk
+
+Deployment details are also tracked in `deployment.json`.
