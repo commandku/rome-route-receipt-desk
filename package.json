@@ -1,0 +1,1 @@
+{"description":"Check Rome Hadrian route readiness and record a public testnet receipt.","engines":{"node":">=20"},"name":"rome-route-receipt-desk","private":true,"scripts":{"compile":"node scripts/compile.mjs","deploy:hadrian":"node scripts/deploy-hadrian.mjs","test":"node scripts/compile.mjs && node --test test/*.test.mjs"},"type":"module","version":"0.1.0"}
