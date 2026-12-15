@@ -208,8 +208,8 @@ document.querySelector("#check").addEventListener("click", async () => {
       Readiness score: <strong>${score}/100</strong><div class="score"><i style="width:${score}%"></i></div>
       Chain: ${parseInt(chainId,16)}<br>Hadrian balance: <strong>${balance.toFixed(6)} test USDC</strong><br>
       Nonce: ${nonce}<br>Gas price: ${BigInt(gasHex).toString()} wei units${receipts}<br>
-      Route hash: ${lastHash}<br>${ready ? "You can record this check as a receipt." : "Next step: Circle faucet, then Rome bridge into Hadrian."}`;
-    document.querySelector("#record").disabled = !(ready && deployment?.contract && window.ethereum);
+      Route hash: ${lastHash}<br>${ready ? "You can record this check as a receipt. Recording opens your browser wallet, so use a wallet browser on mobile." : "Next step: Circle faucet, then Rome bridge into Hadrian."}`;
+    document.querySelector("#record").disabled = !(ready && deployment?.contract);
     document.querySelector("#share").disabled = false;
   } catch (error) {
     box.innerHTML = `<span class="bad">Live check failed:</span> ${error.message}`;
@@ -218,7 +218,10 @@ document.querySelector("#check").addEventListener("click", async () => {
 document.querySelector("#record").addEventListener("click", async () => {
   const box = document.querySelector("#result");
   try {
-    if (!window.ethereum) throw new Error("No browser wallet found. Open this page in a wallet browser or install a wallet extension.");
+    if (!window.ethereum) {
+      box.innerHTML = `<strong class="warn">This browser has no wallet connected.</strong><br>On mobile, open this same page inside your wallet app browser, then check again and press Record receipt.<br><br>Copy this link into your wallet browser:<br><code>https://commandku.github.io/rome-route-receipt-desk/</code><br><br>Checking works in any browser. Recording needs the wallet that will sign the Hadrian transaction.`;
+      return;
+    }
     if (!lastHash) throw new Error("Run the live readiness check first.");
     const lane = Number(document.querySelector("#lane").value);
     const data = "0xfc58d6b9" + lane.toString(16).padStart(64,"0") + lastHash.slice(2);
