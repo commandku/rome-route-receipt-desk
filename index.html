@@ -77,7 +77,7 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps
 
   <section class="card wide">
     <h2>Recent public receipts</h2>
-    <p class="small">Read live from RouteReceiptRegistry. New receipts appear here after they land on Hadrian.</p>
+    <p class="small">Read live from RouteReceiptRegistry and refreshed every 15 seconds. <span id="feedUpdated">Waiting for first live read.</span></p>
     <div class="row"><button id="refreshReceipts" class="secondary">Refresh live feed</button></div>
     <div id="receiptList" class="receipt-list"><div class="status">Loading recent receipts from Hadrian.</div></div>
   </section>
@@ -154,6 +154,7 @@ async function loadDashboard() {
         recordedAt: Number(BigInt("0x" + words[3]))
       };
     }));
+    document.querySelector("#feedUpdated").textContent = "Last live read " + new Date().toLocaleTimeString() + ".";
     const latest = receipts[0];
     document.querySelector("#metricLatestNote").textContent = shortAddress(latest.account) + " recorded the newest receipt.";
     list.innerHTML = receipts.map(receipt => `
@@ -276,6 +277,7 @@ document.querySelector("#share").addEventListener("click", async () => {
 });
 document.querySelector("#refreshReceipts").addEventListener("click", loadDashboard);
 loadDeployment();
+setInterval(loadDashboard, 15000);
 </script>
 </body>
 </html>
