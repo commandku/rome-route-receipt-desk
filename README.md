@@ -29,7 +29,7 @@ Rome has no Hadrian faucet. The official funding route is Circle test USDC, then
 1. Open the Circle faucet and request test USDC on Ethereum Sepolia for your own EVM wallet. Never pay anyone for test tokens.
 2. Use the official Rome bridge to move at least 0.5 test USDC into Hadrian. Use 1 test USDC if you want more room for gas.
 3. Open the demo, paste your EVM address, and press **Check live readiness**. Checking is read only and does not connect your wallet.
-4. If the checker says your wallet is ready, connect your browser wallet and record the receipt on Hadrian. Recording is optional and uses testnet gas only.
+4. If the checker says your wallet is ready, connect your browser wallet and record the receipt on Hadrian. Checking alone does not change the statistics. A successful record transaction adds one public receipt, raises the total, updates the latest receipt, and appears in the live feed within about 15 seconds.
 
 Demo: https://commandku.github.io/rome-route-receipt-desk/
 

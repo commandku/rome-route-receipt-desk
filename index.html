@@ -39,7 +39,7 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps
     <article class="step"><b>1</b><h3>Get test USDC</h3><p>Open the Circle faucet and request test USDC on Ethereum Sepolia for your own EVM wallet. Never pay anyone for test tokens.</p><a href="https://faucet.circle.com/" target="_blank" rel="noreferrer">Open Circle faucet</a></article>
     <article class="step"><b>2</b><h3>Bridge to Hadrian</h3><p>Use the official Rome bridge. Send at least 0.5 test USDC, and use 1 test USDC if you want more room for gas.</p><a href="https://bridge-api.devnet.romeprotocol.xyz/?chain=200010" target="_blank" rel="noreferrer">Open Rome bridge</a></article>
     <article class="step"><b>3</b><h3>Check your wallet</h3><p>Paste your EVM address below. The checker reads your live Hadrian balance, nonce, chain, and gas price.</p></article>
-    <article class="step"><b>4</b><h3>Record a receipt</h3><p>If your wallet is ready, connect it and record the check on Hadrian. This is optional and uses testnet gas only.</p></article>
+    <article class="step"><b>4</b><h3>Record a receipt</h3><p>If your wallet is ready, connect it and record the check on Hadrian. Checking alone does not change the statistics. A successful record transaction adds one public receipt, raises the total, and appears in the live feed below.</p></article>
   </section>
 
   <section class="grid">
@@ -98,6 +98,7 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps
     <h2>Common problems</h2>
     <details><summary>My Hadrian balance is still zero</summary><p>Circle sends test USDC to Ethereum Sepolia first. It becomes Hadrian gas only after you bridge it with the official Rome bridge. Check that both steps used the same wallet address.</p></details>
     <details><summary>The record button is disabled</summary><p>Run the live check first. Your wallet needs at least 0.5 test USDC on Hadrian, and recording needs a browser wallet that can switch to chain 200010.</p></details>
+    <details><summary>When does the total receipt count increase?</summary><p>Only after a wallet signs a successful Record receipt transaction on Hadrian. Pasting an address and checking readiness is read only, so it does not change the total. Each successful record adds one receipt, updates the latest receipt, and appears in the public feed within about 15 seconds.</p></details>
     <details><summary>Does this app hold my funds?</summary><p>No. The contract stores only the route lane, route hash, recording wallet, and timestamp. It has no payable function and cannot custody funds.</p></details>
     <details><summary>Does a receipt promise Laurels or tokens?</summary><p>No. A receipt proves only that a route check was recorded on Hadrian testnet. It does not promise Laurels, tokens, eligibility, or rewards.</p></details>
     <details><summary>Someone asks me to pay for test USDC</summary><p>Stop. Test USDC should come from the official Circle faucet. Never send mainnet funds to buy testnet gas.</p></details>
