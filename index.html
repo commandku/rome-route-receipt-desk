@@ -15,7 +15,7 @@ label{display:block;font-weight:700;margin:18px 0 8px}input,select{width:100%;pa
 button{border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:#1b1038;margin-top:20px}button.secondary{background:#ffffff14;color:var(--text);border:1px solid #ffffff2b}button:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:12px;flex-wrap:wrap}.status{margin-top:18px;padding:16px;border-radius:16px;background:#100a24;color:var(--muted);line-height:1.55;word-break:break-word}.status strong{color:var(--text)}
 .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#ffffff14;color:var(--muted);margin:4px 4px 0 0;font-size:.88rem}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
-a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.step{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px}.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1b1038}.step h3{margin:12px 0 8px}.step p,.small{color:var(--muted);line-height:1.55}.wide{margin-top:20px}.copyrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:12px}.copyrow code{overflow-wrap:anywhere;background:#100a24;border:1px solid #ffffff1f;border-radius:12px;padding:12px}.copyrow button{margin:0;padding:10px 14px}details{border-top:1px solid #ffffff1f;padding:14px 0}summary{cursor:pointer;font-weight:800}details p{color:var(--muted);line-height:1.6}@media(max-width:820px){.grid,.steps{grid-template-columns:1fr}main{padding-top:34px}.copyrow{grid-template-columns:1fr}}
+a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.step{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px}.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1b1038}.step h3{margin:12px 0 8px}.step p,.small{color:var(--muted);line-height:1.55}.wide{margin-top:20px}.copyrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:12px}.copyrow code{overflow-wrap:anywhere;background:#100a24;border:1px solid #ffffff1f;border-radius:12px;padding:12px}.copyrow button{margin:0;padding:10px 14px}details{border-top:1px solid #ffffff1f;padding:14px 0}summary{cursor:pointer;font-weight:800}details p{color:var(--muted);line-height:1.6}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}.metric{background:linear-gradient(160deg,#ffffff14,#ffffff08);border:1px solid #ffffff24;border-radius:20px;padding:20px}.metric span{color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;font-size:2rem;margin-top:8px}.metric p{color:var(--muted);line-height:1.5;margin-bottom:0}.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 18px var(--good);margin-right:8px}.route-visual{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:18px;border:1px solid #ffffff24;border-radius:20px;background:#100a24aa}.node{padding:12px 16px;border-radius:999px;background:#ffffff12;font-weight:800}.arrow{color:var(--accent);font-weight:900}.receipt-list{display:grid;gap:12px;margin-top:16px}.receipt{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:#100a24;border:1px solid #ffffff1f;border-radius:16px;padding:16px}.receipt-id{font-size:1.4rem;font-weight:900;color:var(--accent)}.receipt p{margin:4px 0;color:var(--muted);overflow-wrap:anywhere}.score{height:12px;background:#ffffff14;border-radius:999px;overflow:hidden;margin:10px 0}.score i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--good));border-radius:999px}@media(max-width:820px){.grid,.steps,.dashboard{grid-template-columns:1fr}main{padding-top:34px}.copyrow{grid-template-columns:1fr}.receipt{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -26,6 +26,14 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps
   <div>
     <span class="pill">Chain ID 200010</span><span class="pill">Gas: test USDC</span><span class="pill">Settles on Solana Devnet</span><span class="pill">Built by gracetyn</span>
   </div>
+
+  <section class="dashboard" aria-label="Live product dashboard">
+    <article class="metric"><span><i class="live-dot"></i>Hadrian status</span><strong id="metricNetwork">Checking</strong><p>Live RPC read from Rome Hadrian.</p></article>
+    <article class="metric"><span>Total receipts</span><strong id="metricReceipts">...</strong><p>Public route checks recorded in the registry.</p></article>
+    <article class="metric"><span>Latest receipt</span><strong id="metricLatest">...</strong><p id="metricLatestNote">Reading the newest registry entry.</p></article>
+    <article class="metric"><span>Contract</span><strong>Live</strong><p>RouteReceiptRegistry on Hadrian testnet.</p></article>
+  </section>
+  <div class="route-visual" aria-label="Route visual"><span class="node">EVM wallet</span><span class="arrow">→</span><span class="node">Rome Hadrian</span><span class="arrow">→</span><span class="node">Solana Devnet settlement</span><span class="arrow">→</span><span class="node">Public receipt</span></div>
 
   <section class="steps" aria-label="Beginner guide">
     <article class="step"><b>1</b><h3>Get test USDC</h3><p>Open the Circle faucet and request test USDC on Ethereum Sepolia for your own EVM wallet. Never pay anyone for test tokens.</p><a href="https://faucet.circle.com/" target="_blank" rel="noreferrer">Open Circle faucet</a></article>
@@ -50,6 +58,7 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps
       <div class="row">
         <button id="check">Check live readiness</button>
         <button id="record" class="secondary" disabled>Record receipt on Hadrian</button>
+        <button id="share" class="secondary" disabled>Copy share result</button>
       </div>
       <div id="result" class="status">Paste an address, then press Check live readiness. The record button unlocks only when the wallet has enough test USDC and a browser wallet is available.</div>
     </div>
@@ -64,6 +73,13 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps
       <div id="contract" class="status">Checking deployment status.</div>
       <p><a href="https://via-hadrian.testnet.romeprotocol.xyz/tx/0x8639f7ad43610a5132aab2f26b18a5a48e5d2c3ea5f7f152d898c7ac43d25f0b" target="_blank" rel="noreferrer">See the first public receipt</a></p>
     </aside>
+  </section>
+
+  <section class="card wide">
+    <h2>Recent public receipts</h2>
+    <p class="small">Read live from RouteReceiptRegistry. New receipts appear here after they land on Hadrian.</p>
+    <div class="row"><button id="refreshReceipts" class="secondary">Refresh live feed</button></div>
+    <div id="receiptList" class="receipt-list"><div class="status">Loading recent receipts from Hadrian.</div></div>
   </section>
 
   <section class="card wide">
@@ -94,6 +110,9 @@ const RPC = "https://hadrian.testnet.romeprotocol.xyz/";
 const EXPLORER = "https://via-hadrian.testnet.romeprotocol.xyz";
 let deployment = null;
 let lastHash = null;
+let shareText = "";
+const laneNames = ["EVM testnet to Rome Hadrian", "Solana Devnet to Rome Hadrian", "Rome Hadrian to EVM testnet", "Rome Hadrian to Solana Devnet"];
+const shortAddress = value => value.slice(0, 6) + "..." + value.slice(-4);
 
 async function rpc(method, params = []) {
   const res = await fetch(RPC, {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});
@@ -105,6 +124,53 @@ async function sha256(text) {
   const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return "0x" + [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2,"0")).join("");
 }
+async function loadDashboard() {
+  const list = document.querySelector("#receiptList");
+  try {
+    if (!deployment?.contract) throw new Error("Contract deployment is not available yet.");
+    const [chainHex, totalHex] = await Promise.all([
+      rpc("eth_chainId"),
+      rpc("eth_call", [{to: deployment.contract, data: "0xa23a720f"}, "latest"])
+    ]);
+    const total = Number(BigInt(totalHex));
+    document.querySelector("#metricNetwork").textContent = parseInt(chainHex, 16) === 200010 ? "Online" : "Check chain";
+    document.querySelector("#metricReceipts").textContent = total.toLocaleString("en-US");
+    document.querySelector("#metricLatest").textContent = total ? "#" + total : "None yet";
+    if (!total) {
+      document.querySelector("#metricLatestNote").textContent = "No receipt has been recorded yet.";
+      list.innerHTML = '<div class="status">No public receipts yet. Be the first wallet to record one.</div>';
+      return;
+    }
+    const ids = [];
+    for (let id = total; id >= Math.max(1, total - 4); id--) ids.push(id);
+    const receipts = await Promise.all(ids.map(async id => {
+      const raw = await rpc("eth_call", [{to: deployment.contract, data: "0xb63e6ac3" + id.toString(16).padStart(64, "0")}, "latest"]);
+      const words = raw.slice(2).match(/.{64}/g);
+      return {
+        id,
+        account: "0x" + words[0].slice(-40),
+        lane: Number(BigInt("0x" + words[1])),
+        hash: "0x" + words[2],
+        recordedAt: Number(BigInt("0x" + words[3]))
+      };
+    }));
+    const latest = receipts[0];
+    document.querySelector("#metricLatestNote").textContent = shortAddress(latest.account) + " recorded the newest receipt.";
+    list.innerHTML = receipts.map(receipt => `
+      <article class="receipt">
+        <div class="receipt-id">#${receipt.id}</div>
+        <div>
+          <strong>${laneNames[receipt.lane] || "Rome route"}</strong>
+          <p>Wallet ${shortAddress(receipt.account)} · ${new Date(receipt.recordedAt * 1000).toLocaleString()}</p>
+          <p>Route hash ${receipt.hash.slice(0, 18)}...</p>
+        </div>
+        <a href="${EXPLORER}/address/${deployment.contract}" target="_blank" rel="noreferrer">View contract</a>
+      </article>`).join("");
+  } catch (error) {
+    document.querySelector("#metricNetwork").textContent = "Retry";
+    list.innerHTML = `<div class="status"><span class="warn">Live feed could not load:</span> ${error.message}</div>`;
+  }
+}
 async function loadDeployment() {
   try {
     deployment = await (await fetch("deployment.json", {cache:"no-store"})).json();
@@ -114,6 +180,7 @@ async function loadDeployment() {
   } catch {
     document.querySelector("#contract").textContent = "Deployment status unavailable.";
   }
+  loadDashboard();
 }
 document.querySelector("#check").addEventListener("click", async () => {
   const box = document.querySelector("#result");
@@ -134,11 +201,15 @@ document.querySelector("#check").addEventListener("click", async () => {
       const total = await rpc("eth_call",[{to:deployment.contract,data:"0xa23a720f"},"latest"]);
       receipts = `<br>Registry receipts: <strong>${Number(BigInt(total))}</strong>`;
     }
+    const score = Math.min(100, Math.round((Math.min(balance, 0.5) / 0.5) * 50 + (nonce > 0 ? 20 : 8) + (parseInt(chainId,16) === 200010 ? 15 : 0) + 15));
+    shareText = `I checked my Rome Hadrian route with Route Receipt Desk. Readiness score ${score}/100, balance ${balance.toFixed(6)} test USDC. Try it: https://commandku.github.io/rome-route-receipt-desk/`;
     box.innerHTML = `<strong class="${ready ? "good" : "warn"}">${ready ? "Ready for Hadrian transactions" : "Needs test USDC gas"}</strong><br>
+      Readiness score: <strong>${score}/100</strong><div class="score"><i style="width:${score}%"></i></div>
       Chain: ${parseInt(chainId,16)}<br>Hadrian balance: <strong>${balance.toFixed(6)} test USDC</strong><br>
       Nonce: ${nonce}<br>Gas price: ${BigInt(gasHex).toString()} wei units${receipts}<br>
       Route hash: ${lastHash}<br>${ready ? "You can record this check as a receipt." : "Next step: Circle faucet, then Rome bridge into Hadrian."}`;
     document.querySelector("#record").disabled = !(ready && deployment?.contract && window.ethereum);
+    document.querySelector("#share").disabled = false;
   } catch (error) {
     box.innerHTML = `<span class="bad">Live check failed:</span> ${error.message}`;
   }
@@ -193,6 +264,17 @@ document.querySelector("#addNetwork").addEventListener("click", async () => {
     box.innerHTML = `<span class="warn">Wallet did not add Hadrian:</span> ${error.message}. You can still copy the values above and add it manually.`;
   }
 });
+document.querySelector("#share").addEventListener("click", async () => {
+  const button = document.querySelector("#share");
+  try {
+    await navigator.clipboard.writeText(shareText);
+    button.textContent = "Share result copied";
+  } catch {
+    button.textContent = "Copy failed";
+  }
+  setTimeout(() => { button.textContent = "Copy share result"; }, 1600);
+});
+document.querySelector("#refreshReceipts").addEventListener("click", loadDashboard);
 loadDeployment();
 </script>
 </body>

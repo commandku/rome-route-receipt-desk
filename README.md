@@ -10,6 +10,7 @@ A small Rome builder app that checks whether an EVM wallet is ready to use Rome 
 - Explains the exact next funding step when the wallet has no Hadrian gas.
 - Links to the official Circle test USDC faucet and Rome Hadrian bridge.
 - Records a route readiness receipt in `RouteReceiptRegistry` on Hadrian once the contract is deployed and the user has test USDC gas.
+- Shows a live product dashboard with Hadrian status, total receipts, latest receipt, recent public receipt feed, wallet readiness score, and copyable share result.
 - Makes no token, Laurels, eligibility, or reward promise.
 
 ## Rome network
