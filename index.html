@@ -15,7 +15,7 @@ label{display:block;font-weight:700;margin:18px 0 8px}input,select{width:100%;pa
 button{border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:#1b1038;margin-top:20px}button.secondary{background:#ffffff14;color:var(--text);border:1px solid #ffffff2b}button:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:12px;flex-wrap:wrap}.status{margin-top:18px;padding:16px;border-radius:16px;background:#100a24;color:var(--muted);line-height:1.55;word-break:break-word}.status strong{color:var(--text)}
 .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#ffffff14;color:var(--muted);margin:4px 4px 0 0;font-size:.88rem}.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
-a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}@media(max-width:820px){.grid{grid-template-columns:1fr}main{padding-top:34px}}
+a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.step{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:18px}.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1b1038}.step h3{margin:12px 0 8px}.step p,.small{color:var(--muted);line-height:1.55}.wide{margin-top:20px}.copyrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:12px}.copyrow code{overflow-wrap:anywhere;background:#100a24;border:1px solid #ffffff1f;border-radius:12px;padding:12px}.copyrow button{margin:0;padding:10px 14px}details{border-top:1px solid #ffffff1f;padding:14px 0}summary{cursor:pointer;font-weight:800}details p{color:var(--muted);line-height:1.6}@media(max-width:820px){.grid,.steps{grid-template-columns:1fr}main{padding-top:34px}.copyrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -27,11 +27,19 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}@media
     <span class="pill">Chain ID 200010</span><span class="pill">Gas: test USDC</span><span class="pill">Settles on Solana Devnet</span><span class="pill">Built by gracetyn</span>
   </div>
 
+  <section class="steps" aria-label="Beginner guide">
+    <article class="step"><b>1</b><h3>Get test USDC</h3><p>Open the Circle faucet and request test USDC on Ethereum Sepolia for your own EVM wallet. Never pay anyone for test tokens.</p><a href="https://faucet.circle.com/" target="_blank" rel="noreferrer">Open Circle faucet</a></article>
+    <article class="step"><b>2</b><h3>Bridge to Hadrian</h3><p>Use the official Rome bridge. Send at least 0.5 test USDC, and use 1 test USDC if you want more room for gas.</p><a href="https://bridge-api.devnet.romeprotocol.xyz/?chain=200010" target="_blank" rel="noreferrer">Open Rome bridge</a></article>
+    <article class="step"><b>3</b><h3>Check your wallet</h3><p>Paste your EVM address below. The checker reads your live Hadrian balance, nonce, chain, and gas price.</p></article>
+    <article class="step"><b>4</b><h3>Record a receipt</h3><p>If your wallet is ready, connect it and record the check on Hadrian. This is optional and uses testnet gas only.</p></article>
+  </section>
+
   <section class="grid">
     <div class="card">
-      <h2>1. Check a wallet route</h2>
+      <h2>Check a wallet route</h2>
+      <p class="small">Use your own address. Checking is read only and does not connect your wallet.</p>
       <label for="address">EVM address</label>
-      <input id="address" spellcheck="false" placeholder="0x..." value="0x5B677De5a32017AeC562A226ba6d33C5AE596065">
+      <input id="address" spellcheck="false" autocomplete="off" placeholder="Paste your EVM address, starting with 0x">
       <label for="lane">Route direction</label>
       <select id="lane">
         <option value="0">EVM testnet to Rome Hadrian</option>
@@ -43,7 +51,7 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}@media
         <button id="check">Check live readiness</button>
         <button id="record" class="secondary" disabled>Record receipt on Hadrian</button>
       </div>
-      <div id="result" class="status">Enter an address and run a live Hadrian RPC check.</div>
+      <div id="result" class="status">Paste an address, then press Check live readiness. The record button unlocks only when the wallet has enough test USDC and a browser wallet is available.</div>
     </div>
 
     <aside class="card">
@@ -54,7 +62,29 @@ a{color:#c4b5fd}footer{color:var(--muted);margin-top:28px;line-height:1.6}@media
       <p><a href="https://via-hadrian.testnet.romeprotocol.xyz/" target="_blank" rel="noreferrer">Hadrian explorer</a></p>
       <h3>Receipt contract</h3>
       <div id="contract" class="status">Checking deployment status.</div>
+      <p><a href="https://via-hadrian.testnet.romeprotocol.xyz/tx/0x8639f7ad43610a5132aab2f26b18a5a48e5d2c3ea5f7f152d898c7ac43d25f0b" target="_blank" rel="noreferrer">See the first public receipt</a></p>
     </aside>
+  </section>
+
+  <section class="card wide">
+    <h2>Add Hadrian to your wallet</h2>
+    <p class="small">Use these exact public network values. Gas token is test USDC with 18 decimals on Hadrian.</p>
+    <div class="copyrow"><code>Network name: Rome Hadrian</code><button class="secondary copy" data-copy="Rome Hadrian">Copy</button></div>
+    <div class="copyrow"><code>RPC URL: https://hadrian.testnet.romeprotocol.xyz/</code><button class="secondary copy" data-copy="https://hadrian.testnet.romeprotocol.xyz/">Copy</button></div>
+    <div class="copyrow"><code>Chain ID: 200010</code><button class="secondary copy" data-copy="200010">Copy</button></div>
+    <div class="copyrow"><code>Currency symbol: USDC</code><button class="secondary copy" data-copy="USDC">Copy</button></div>
+    <div class="copyrow"><code>Explorer: https://via-hadrian.testnet.romeprotocol.xyz/</code><button class="secondary copy" data-copy="https://via-hadrian.testnet.romeprotocol.xyz/">Copy</button></div>
+    <div class="row"><button id="addNetwork" class="secondary">Add Hadrian in browser wallet</button></div>
+    <div id="networkStatus" class="status">If the button does not open your wallet, copy the values above and add the network manually.</div>
+  </section>
+
+  <section class="card wide">
+    <h2>Common problems</h2>
+    <details><summary>My Hadrian balance is still zero</summary><p>Circle sends test USDC to Ethereum Sepolia first. It becomes Hadrian gas only after you bridge it with the official Rome bridge. Check that both steps used the same wallet address.</p></details>
+    <details><summary>The record button is disabled</summary><p>Run the live check first. Your wallet needs at least 0.5 test USDC on Hadrian, and recording needs a browser wallet that can switch to chain 200010.</p></details>
+    <details><summary>Does this app hold my funds?</summary><p>No. The contract stores only the route lane, route hash, recording wallet, and timestamp. It has no payable function and cannot custody funds.</p></details>
+    <details><summary>Does a receipt promise Laurels or tokens?</summary><p>No. A receipt proves only that a route check was recorded on Hadrian testnet. It does not promise Laurels, tokens, eligibility, or rewards.</p></details>
+    <details><summary>Someone asks me to pay for test USDC</summary><p>Stop. Test USDC should come from the official Circle faucet. Never send mainnet funds to buy testnet gas.</p></details>
   </section>
 
   <footer>Receipts prove only that a route check was recorded on Hadrian testnet. They do not promise Laurels, tokens, eligibility, or rewards.</footer>
@@ -114,12 +144,54 @@ document.querySelector("#check").addEventListener("click", async () => {
   }
 });
 document.querySelector("#record").addEventListener("click", async () => {
-  const lane = Number(document.querySelector("#lane").value);
-  const data = "0xfc58d6b9" + lane.toString(16).padStart(64,"0") + lastHash.slice(2);
-  const accounts = await window.ethereum.request({method:"eth_requestAccounts"});
-  await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x30d4a"}]});
-  const tx = await window.ethereum.request({method:"eth_sendTransaction",params:[{from:accounts[0],to:deployment.contract,data}]});
-  document.querySelector("#result").innerHTML = `Receipt transaction sent: <a href="${EXPLORER}/tx/${tx}" target="_blank" rel="noreferrer">${tx}</a>`;
+  const box = document.querySelector("#result");
+  try {
+    if (!window.ethereum) throw new Error("No browser wallet found. Open this page in a wallet browser or install a wallet extension.");
+    if (!lastHash) throw new Error("Run the live readiness check first.");
+    const lane = Number(document.querySelector("#lane").value);
+    const data = "0xfc58d6b9" + lane.toString(16).padStart(64,"0") + lastHash.slice(2);
+    box.textContent = "Opening your wallet. Confirm the Hadrian network switch, then confirm the receipt transaction.";
+    const accounts = await window.ethereum.request({method:"eth_requestAccounts"});
+    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x30d4a"}]});
+    const tx = await window.ethereum.request({method:"eth_sendTransaction",params:[{from:accounts[0],to:deployment.contract,data}]});
+    box.innerHTML = `Receipt transaction sent: <a href="${EXPLORER}/tx/${tx}" target="_blank" rel="noreferrer">${tx}</a><br>Wait a few seconds, then open the explorer link to confirm it landed.`;
+  } catch (error) {
+    box.innerHTML = `<span class="bad">Receipt was not sent:</span> ${error.message}`;
+  }
+});
+document.querySelectorAll(".copy").forEach(button => {
+  button.addEventListener("click", async () => {
+    const old = button.textContent;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Copy failed";
+    }
+    setTimeout(() => { button.textContent = old; }, 1400);
+  });
+});
+document.querySelector("#addNetwork").addEventListener("click", async () => {
+  const box = document.querySelector("#networkStatus");
+  if (!window.ethereum) {
+    box.textContent = "No browser wallet found. Copy the network values above and add Hadrian manually in your wallet.";
+    return;
+  }
+  try {
+    await window.ethereum.request({
+      method: "wallet_addEthereumChain",
+      params: [{
+        chainId: "0x30d4a",
+        chainName: "Rome Hadrian",
+        nativeCurrency: {name: "Test USDC", symbol: "USDC", decimals: 18},
+        rpcUrls: [RPC],
+        blockExplorerUrls: [EXPLORER + "/"]
+      }]
+    });
+    box.innerHTML = '<strong class="good">Hadrian added or already available in your wallet.</strong>';
+  } catch (error) {
+    box.innerHTML = `<span class="warn">Wallet did not add Hadrian:</span> ${error.message}. You can still copy the values above and add it manually.`;
+  }
 });
 loadDeployment();
 </script>

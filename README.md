@@ -23,6 +23,24 @@ A small Rome builder app that checks whether an EVM wallet is ready to use Rome 
 
 Rome has no Hadrian faucet. The official funding route is Circle test USDC, then the Rome bridge into Hadrian. Rome suggests at least 0.5 test USDC for gas.
 
+## Beginner guide
+
+1. Open the Circle faucet and request test USDC on Ethereum Sepolia for your own EVM wallet. Never pay anyone for test tokens.
+2. Use the official Rome bridge to move at least 0.5 test USDC into Hadrian. Use 1 test USDC if you want more room for gas.
+3. Open the demo, paste your EVM address, and press **Check live readiness**. Checking is read only and does not connect your wallet.
+4. If the checker says your wallet is ready, connect your browser wallet and record the receipt on Hadrian. Recording is optional and uses testnet gas only.
+
+Demo: https://commandku.github.io/rome-route-receipt-desk/
+
+First public receipt: https://via-hadrian.testnet.romeprotocol.xyz/tx/0x8639f7ad43610a5132aab2f26b18a5a48e5d2c3ea5f7f152d898c7ac43d25f0b
+
+## Common problems
+
+- **Hadrian balance is still zero:** Circle sends test USDC to Ethereum Sepolia first. It becomes Hadrian gas only after the Rome bridge step, using the same wallet address.
+- **Record button is disabled:** Run the live check first. The wallet needs at least 0.5 test USDC on Hadrian, and recording needs a browser wallet that can switch to chain `200010`.
+- **Funds safety:** The contract stores only lane, route hash, recording wallet, and timestamp. It has no payable function and cannot custody funds.
+- **Rewards:** A receipt proves only that a route check was recorded on Hadrian testnet. It does not promise Laurels, tokens, eligibility, or rewards.
+
 ## Contract
 
 `contracts/RouteReceiptRegistry.sol` stores public route check receipts:
